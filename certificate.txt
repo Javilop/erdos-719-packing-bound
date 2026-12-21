@@ -1,0 +1,20 @@
+rank and colour pairs 45 joint tests 2190
+label and target outcomes with orbit multiplicity 2940489002
+prices and change of bonus checked, ratio control fails at 4 as required
+k, n, rows, cliques at root, distance two, outside-clique tests
+4 9 126 9 60 1085
+5 10 252 10 100 2460
+6 11 462 11 150 5011
+7 12 792 12 210 9422
+8 13 1287 13 280 16638
+9 14 2002 14 360 27924
+owner cases [(0, 3653), (1, 35516), (2, 62920)]
+both reductions 4 to 3 and 2 to 1 rejected in every rank
+inverse grid 51051 failures at 1/4 variance 6425 failures at 3/4 floor 17033
+ordered charge and top estimates passed
+time-integrated drift and inverses 1554
+both budgets passed, including failure when second test has 10% slack
+Inverse inequalities checked: 1414 and failure at floor k/2
+Adaptive inverse integral comparisons: 1944
+Product jump checks: 340 and workload slack checks
+Tail, pair, class, degree and net saving constants verified

@@ -10,6 +10,28 @@ For every finite family of k-sets at sufficiently large rank, the covering numbe
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Earlier work](https://github.com/Javilop/erdos-719)
 
+## Where the square-root saving comes from
+
+Reader’s guide to [*A packing bound for face covers*](https://github.com/Javilop/erdos-719-packing-bound/blob/499c46034bc4572a89bd5736bd15f2ae0b95c163/paper.pdf), Erdős #719. Section numbers match PDF pages.
+
+**Start with (9) on page 7 and its proof on page 8.** Write $m=\nu$, $L=\log k$, $h=10^{-80}$, $B=kh$ and $U=\sqrt{BL}$. For sufficiently large $k$, the first marking saves about $Bm$ faces before repairs, by (3). The key is to retain a fraction of order $L/U$ of that saving. This gives $(L/U)Bm=Um$.
+
+**Where the fraction comes from.** In [§§7–8, (9)](https://github.com/Javilop/erdos-719-packing-bound/blob/499c46034bc4572a89bd5736bd15f2ae0b95c163/paper.tex#L244-L277), compare the repair price $P_f$ from (6) with the two packing credits $W_1,W_{10}$. For a contact with weight $y_f>0$, set $u=\log(h^b/y_f)$. The decisive case has $b<200U$ owners and $20L<u<2b\log 10$. Then $W_1\le400U\log 10+L/20$, so
+
+$$
+10^{-5}(L/U)W_1 < 0.01L < 0.9G(u)-3.
+$$
+
+The bonus $G(u)=L/20$ is earned by allowing type II rows an extra $L/10$ of log growth in §14, (15). Follow (16), (22) and (25) to the first display of §22 for its conversion into credit. In the same low-price regime with $b\ge200U$, §4 after (3) gives $p_b\ge b^2/(5B)$ instead. For $2b\log 10\le u\le2.5k$, the ratio at the top of §8 makes the positive part in (9) vanish.
+
+**What would fail with only a logarithmic gain?** Weakening the theorem alone breaks nothing. Replacing $U$ by $L$ in the marking cap $t=\lceil B+20U\rceil$ does break §4, “First use”. With $t=\lceil B+20L\rceil$, the standardized binomial threshold tends to zero for fixed $h$. The tail tends to $1/2$, so the claimed $k^{-100}$ estimate fails before (3).
+
+Keeping the cap but removing the growing bonus breaks (9) itself. Test its scalar comparison at $b=\lfloor U\rfloor$, $u=U$. Then $W_{10}=0$ and $p_b=-\log(1+2k^{-6})$, since each falling-factorial ratio $(t-i)/(k-i)$ exceeds $h$ for $0\le i<b$. This tests the scalar estimate without asserting that such a contact must occur. A bounded bonus gives $W_1-P_f=O(1)$ by (6), while the required extra term is asymptotic to $10^{-5}L$.
+
+**Final accounting.** [§8, last three displays](https://github.com/Javilop/erdos-719-packing-bound/blob/499c46034bc4572a89bd5736bd15f2ae0b95c163/paper.tex#L279-L292) combine (8) and (9). The retained coefficient is $10^{-5}(1-9.5\cdot1.002/10)=4.81\cdot10^{-7}$ before lower-order losses. This leaves $2zm$ before the protected-face deduction in (3), and hence $zm$ net, with $z=10^{-7}U=10^{-47}\sqrt{k\log k}$. A fraction of order $L/B$ would yield only order $Lm$ before errors, insufficient even to absorb the $3000\delta Bm$ allowance in (8), where $\delta=10^{-12}/U$.
+
+The probability estimates and the construction of the two packing tests are proved in the paper. See [Formal scope](#formal-scope) for the inequalities checked separately in Lean.
+
 ## Verification
 
 Run `bash -euo pipefail verify.sh` in this directory with Python 3.10 or later and standard shell utilities. It verifies all file hashes, reruns the checks in the order below and compares their output with [the certificate](certificate.txt). The proof in the paper does not depend on these tests.

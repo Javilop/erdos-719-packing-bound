@@ -10,6 +10,10 @@ For every finite family of k-sets at sufficiently large rank, the covering numbe
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Earlier work](https://github.com/Javilop/erdos-719)
 
+## Checking the conditional sample
+
+The [sampling guide](SAMPLING.md) proves the version of the tail estimate used at the start of §13. It keeps the factor involving the mean even when the mean is slightly larger than a quarter of the threshold. In particular it allows the sum over all tops regardless of their number. The [six expanded signatures](AuditSample.lean) include the exponential moment calculation, the two tails and the type I union bound. The paper is unchanged.
+
 ## Where the square-root saving comes from
 
 Reader’s guide to [*A packing bound for face covers*](https://github.com/Javilop/erdos-719-packing-bound/blob/499c46034bc4572a89bd5736bd15f2ae0b95c163/paper.pdf), Erdős #719. Section numbers match PDF pages.
@@ -48,17 +52,20 @@ The tests include changes that are required to break particular inequalities. Th
 Use Lean 4.36.0 and the pinned Mathlib. Run from the project root.
 
 ```sh
-lake exe cache get Mathlib.Tactic.Linarith
+lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' *.lean | sort -u)
 WITH_LEAN=1 bash verify.sh
 ```
 
-[GitHub Actions](https://github.com/Javilop/erdos-719-packing-bound/actions/workflows/check.yml) builds the three modules, compares axiom reports for fifteen algebraic lemmas with [lean.txt](lean.txt), runs three deliberately false variants and replays all three modules using the fresh Lean kernel checker.
+[GitHub Actions](https://github.com/Javilop/erdos-719-packing-bound/actions/workflows/check.yml) checks 15 original algebraic statements with [lean.txt](lean.txt), three incorrect variants, and 44 additional axiom reports including six sampling signatures and 31 altered versions. Four proof roots undergo fresh kernel replay, including their imports.
 
+- [ReadFour](ReadFour.lean) proves the inequality for independent owner choices when each coordinate affects at most four factors.
+- [Moment](Moment.lean) and [Initial](Initial.lean) give (13), both probability bounds and the sum over type I classes.
+- [Owners](Owners.lean) and [Cond](Cond.lean) prove the incidence bound, the conditional means and the class estimate in terms of actual finite rows.
 - `CappedRates.lean` checks the four-factor product inequality, a drift implication and elementary comparisons, including a separate lower bound when the first test is nearly tight.
 - `InverseLoad.lean` checks the two cases of the inverse inequality with the rank normalized to one, and implications used for the second-order term and losses.
 - `PackingBudget.lean` checks the final two budget divisions and the direct combination in Section 8. In `combine`, M represents Bm and eta represents L/U. The assumptions allow the two asymptotically negligible errors to be bounded by eta times M divided by 100 million.
 
-The formal statements begin with algebraic hypotheses. The random process, probability estimates and complete theorem are established in the written argument.
+The formal work covers the specified algebra and static sampling steps. The adaptive selection, other pruning costs, verification of the asymptotic parameters and proof of the complete packing theorem remain written arguments.
 
 ## Authorship
 

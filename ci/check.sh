@@ -13,8 +13,9 @@ lean -j1 -DwarningAsError=true ci/Negative.lean >logs/negative.txt 2>&1 || rc=$?
 cat logs/negative.txt
 test "$rc" = 1
 python3 -B ci/controls.py
-for m in CappedRates InverseLoad PackingBudget; do
+python3 -IB -u verify_sample.py | tee logs/sampling.txt
+for m in CappedRates InverseLoad PackingBudget Cond; do
   leanchecker -v --fresh "$m" 2>&1 | tee "logs/kernel-$m.txt"
   grep -Fxq "replaying $m with --fresh" "logs/kernel-$m.txt"
 done
-printf 'Fresh kernel replay passed for all three modules.\n'
+printf 'Fresh kernel replay passed for the four proof roots.\n'

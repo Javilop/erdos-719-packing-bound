@@ -24,7 +24,7 @@ jobs:
           path: arithmetic.log
           if-no-files-found: error
   formal:
-    name: Fifteen algebraic lemmas, negative controls and kernel replay
+    name: Owner sampling, class tails, algebra and four fresh kernel replays
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
@@ -38,7 +38,7 @@ jobs:
       - run: |
           set -euo pipefail
           lean --version | grep -F 'version 4.36.0'
-          lake exe cache get Mathlib.Tactic.Linarith
+          lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' *.lean | sort -u)
           bash ci/check.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

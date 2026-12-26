@@ -12,7 +12,7 @@ For every finite family of k-sets at sufficiently large rank, the covering numbe
 
 ## Checking the conditional sample
 
-The [sampling guide](SAMPLING.md) proves the version of the tail estimate used at the start of §13. It keeps the factor involving the mean even when the mean is slightly larger than a quarter of the threshold. In particular it allows the sum over all tops regardless of their number. The [six expanded signatures](AuditSample.lean) include the exponential moment calculation, the two tails and the type I union bound. The paper is unchanged.
+The [sampling guide](SAMPLING.md) proves the version of the tail estimate used at the start of §13. It keeps the factor involving the mean even when the mean is slightly larger than a quarter of the threshold. In particular it allows the sum over all tops regardless of their number. The [six expanded signatures](AuditSample.lean) include the exponential moment calculation, the two tails and the type I union bound. Since version 1.0.1, §12 of the paper states this tail bound under $7\mu\le2M$ and $M\ge4H$, and §13 checks both conditions.
 
 ## Where the square-root saving comes from
 

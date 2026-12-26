@@ -4,7 +4,7 @@ The [paper](paper.pdf) uses a static sample before starting the adaptive process
 
 ## The margin at the start of §13
 
-In the second tail estimate of §12 the paper assumes $M\ge4\mu$. The subsequent application repeats the proof with $\mu\le (1/4+o(1))M$. Here is a single explicit version covering both applications. For a sum $X$ of nonnegative weights bounded individually by $H>0$, put $\mu=\mathbb E X$. Under the four-read hypothesis,
+Up to version 1.0.0 the second tail estimate of §12 in the paper assumed $M\ge4\mu$, and the application in §13 repeated the proof with $\mu\le (1/4+o(1))M$. Version 1.0.1 of the paper states the following single explicit version, which covers both applications. For a sum $X$ of nonnegative weights bounded individually by $H>0$, put $\mu=\mathbb E X$. Under the four-read hypothesis,
 
 $$
 7\mu\le 2M,\quad 4H\le M

@@ -401,17 +401,17 @@ Condition on retaining $f$ in the original sample. Any remaining independent own
 
 Indeed, integrate one choice at a time, applying H\"older with exponent four to the factors involving that choice and padding with ones. This gives the product of the fourth norms of the individual exponentials. Apply the chord bound for the exponential on $[0,H]$ to each fourth moment, then use $1+x\le e^x$.
 
-For an excess $r>0$, use $4vH=\min(1,r/(2\mu))$ and $e^x-1\le x+x^2$ on $[0,1]$. The upper tail at $\mu+r$ is bounded by $\exp[-\min(r,r^2/\mu)/(16H)]$ when $\mu>0$. For a threshold $M\ge4\mu$ with $M/H$ large, Markov's inequality applied to $e^{vX}-1$ with $4vH=1$ gives
+For an excess $r>0$, use $4vH=\min(1,r/(2\mu))$ and $e^x-1\le x+x^2$ on $[0,1]$. The upper tail at $\mu+r$ is bounded by $\exp[-\min(r,r^2/\mu)/(16H)]$ when $\mu>0$. For $7\mu\le2M$ and $M\ge4H$, set $a=\mu(e-1)/(4H)$ and $b=M/(4H)$. Then
 \[
-           \Pr(X\ge M)\le O(\mu/H)\exp(-M/(8H)).
+           \Pr(X\ge M)\le (\mu/H)\exp(-M/(8H)).
 \]
-Here $e^x-1\le xe^x$ for $x\ge0$ retains the factor $\mu$, needed to sum over an unbounded number of tops. For $\mu=0$ the sum is zero almost surely.
+Indeed, (13) gives $(e^b-1)\Pr(X\ge M)\le e^a-1\le ae^a$ by Markov's inequality for $e^{X/(4H)}-1$. Since $b\ge1$ and $e-1<7/4$, we have $e^b-1\ge e^b/2$ and $2a\le\min(b,\mu/H)$. This retains the factor $\mu$ needed to sum over all tops, even when $\mu=0$.
 
 \lab{Initial checks for type I}
 For a retained $f$ of type $\I$ surviving (12), require closed weight at most $(k+\mu_f)(1+\rho_f/4)$ and weight at most $A_f/4$ in each class by $f$. Delete $f$ if a check fails. The mean closed weight is at most $k+\mu_f+9d+2$. The tail bound with $H=2$ costs $\exp[-\Omega(k/L^2)]$.
 
 \secpage{13}{Initial checks for the other types}
-For the class checks just stated, the mean neighbour weight in each star is at most $j+2d$. In each top it is at most $V_C+2d\le A_f/16+2d$, since at most $d$ neighbours share two owners. The self weight is at most two. The same proof of the second tail bound, with $M=A_f/4-2$, gives $O(\mu)\exp[-\Omega(A_f)]$, since $\mu\le (1/4+o(1))M$. Summing the means over classes gives $O(kL)$. All these type $\I$ failure probabilities are smaller than every inverse power of $k$.
+For the class checks just stated, the mean neighbour weight in each star is at most $j+2d$. In each top it is at most $V_C+2d\le A_f/16+2d$, since at most $d$ neighbours share two owners. The self weight is at most two. Take $M=A_f/4-2$ and $H=2$. Since $\mu\le(1/4+o(1))M$ and $M\to\infty$, eventually $7\mu\le2M$ and $M\ge4H$. The second tail bound gives $O(\mu)\exp[-\Omega(A_f)]$. Summing the means over classes gives $O(kL)$. All these type $\I$ failure probabilities are smaller than every inverse power of $k$.
 
 \lab{Checks for types II and III}
 For each retained $f$ of either type use the following tests. As before all measurements are on the original sample, conditional only on retention of $f$. Delete $f$ for any failure.

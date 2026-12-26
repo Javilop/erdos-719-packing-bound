@@ -95,7 +95,7 @@ Independently sample the owners with probability $s$. Rows whose owners were all
 Use $s=h$ and $s=h/10$. The first sample almost pays for the repair, with a surplus on rows of moderate cost. The second sample controls the total charge on rows whose cost is high relative to their number of owners. The comparison and the proof of Theorem~1 from the packing estimates are in Sections~7 and 8. Sections~9--23 establish those estimates. We include the probabilistic estimates used to pass from the two samples to packings.
 
 \lab{Scope}
-This extends the logarithmic saving in~\cite{log} for unrestricted families. Earlier estimates~\cite{marked,poly} give explicit ranks or orders. The present argument is asymptotic.
+This extends the logarithmic saving in~\cite{log} for unrestricted families. Earlier estimates~\cite{marked,poly} give explicit ranks or orders. The present argument is asymptotic. In particular $k_0$ is not explicit, because several steps use estimates for sufficiently large $k$ with unquantified constants, such as the implied constants in the tail bounds and the $o(k^{-6})$ error sums.
 \secpage{3}{Paying for private rows}
 Call a base face protected if a private row contains it, and let $q_U$ count the protected faces of $U\in\M$. We give the argument of~\cite[Lemma~4]{poly} for completeness.
 
@@ -111,7 +111,7 @@ An uncovered row $B$ has only owners $U_i=B-i+x_i$ of the first type. The indice
 \[
            P_i=(B\setminus\{i,d_i\})\cup\{x_i,y_i\}
 \]
-remain after excluding the omission of $x_i$. Here $d_i\in B-i$. If $y_i=x_l$ then $d_i\ne l$, since $P_i$ would otherwise touch $U_l$.
+remain after excluding the omission of $x_i$. Here $d_i\in B-i$. If $y_i=x_l$ then $d_i\ne l$, since $P_i$ would otherwise touch $U_l$. Hence two alternatives $P_i,P_l$ with $i\ne l$ are never the same row, since equality would force $\{i,d_i\}=\{l,d_l\}$ and, as $x_i\ne x_l$, also $y_i=x_l$ with $d_i=l$.
 
 Two alternatives touch only for reciprocal omissions $d_i=l,d_l=i$ with $y_i=y_l$, or for $y_i=x_l,y_l=x_i$ with $d_i=d_l$. Indeed one common outside point requires equal omitted pairs, while two require a common omission. Apply the preceding exclusion in each case.
 
@@ -650,7 +650,7 @@ The right endpoint $b/K_0$ can be large, but the error estimate uses only $|\Del
                \int_0^{u_*}(K_0-H_f(\tau_u))\dd u .           \tag{24}
 \]
 
-Multiply (24) by $\ind_E$ and apply (22) at each $\tau_u$. With $p_f=\Pr(E^c)$ under the same conditional sampling law, the possible loss from the integral is at most $p_f e^{-d'b/K_0}u_*/K_0\le p_f D(b/K_0)$. Hence
+Multiply (24) by $\ind_E$ and apply (22) at each $\tau_u$. With $p_f=\Pr(E^c)$ under the same conditional sampling law, the possible loss from the integral is at most $p_f e^{-d'b/K_0}u_*/K_0\le p_f D(b/K_0)$. The last step is $x\le e^x-1$ with $x=d'b/K_0$, since $u_*\le b$ gives $e^{-d'b/K_0}u_*/K_0\le xe^{-x}/d'\le(1-e^{-x})/d'=D(b/K_0)$. Hence
 \[
              \EE[\ind_E D(\tau_b)]\ge(1-2p_f)D(b/K_0).       \tag{25}
 \]

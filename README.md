@@ -47,6 +47,8 @@ Run `bash -euo pipefail verify.sh` in this directory with Python 3.10 or later a
 
 The tests include changes that are required to break particular inequalities. The negative controls concern the proof, with no counterexample to the theorem implied.
 
+A separate [verification guide](VERIFICATION-GUIDE-93hp3h.md) follows the probability argument for Theorem 1. Its companion [packing-constants.py](packing-constants.py) checks 63 of the guide's inequalities and three negative controls in exact rational arithmetic: run `python3 packing-constants.py`.
+
 ## Formal scope
 
 Use Lean 4.36.0 and the pinned Mathlib. Run from the project root.
